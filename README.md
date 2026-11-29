@@ -95,6 +95,8 @@ JSON assembly entries include `TargetFramework` and `AssetKind` when inspecting 
 
 ## Build from source
 
+Build with the .NET 11 SDK and install the .NET 10 runtime to run the integration tests on both .NET 10 and .NET 11.
+
 The repository uses a Cake SDK build pipeline (`pipeline.cs`). Run the default target to restore, build, and test:
 
 ```sh

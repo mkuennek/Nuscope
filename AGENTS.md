@@ -2,7 +2,7 @@
 
 ## Project basics
 
-- Nuscope is a small .NET 10 CLI tool for inspecting NuGet packages and .NET assemblies.
+- Nuscope is a small .NET CLI tool for inspecting NuGet packages and .NET assemblies.
 - Build pipeline is defined in the Cake SDK file `pipeline.cs`.
 - Run the default pipeline with `dotnet pipeline.cs` (restores, builds, and tests).
 - Common targets: `dotnet pipeline.cs -- --target Build`, `dotnet pipeline.cs -- --target Test`, `dotnet pipeline.cs -- --target Pack`, `dotnet pipeline.cs -- --target CI --rebuild`.

@@ -14,14 +14,11 @@ internal static class CliAssembly
     /// </summary>
     private static string Find()
     {
-        var configuration =
-#if DEBUG
-            "Debug";
-#else
-            "Release";
-#endif
+        var testOutput = new DirectoryInfo(AppContext.BaseDirectory);
+        var targetFramework = testOutput.Name;
+        var configuration = testOutput.Parent!.Name;
 
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        for (var directory = testOutput; directory is not null; directory = directory.Parent)
         {
             var projectPath = System.IO.Path.Combine(directory.FullName, "Nuscope.Cli", "Nuscope.Cli.csproj");
             if (!File.Exists(projectPath))
@@ -29,7 +26,7 @@ internal static class CliAssembly
                 continue;
             }
 
-            var assemblyPath = System.IO.Path.Combine(directory.FullName, "Nuscope.Cli", "bin", configuration, "net10.0", "nuscope.dll");
+            var assemblyPath = System.IO.Path.Combine(directory.FullName, "Nuscope.Cli", "bin", configuration, targetFramework, "nuscope.dll");
             if (File.Exists(assemblyPath))
             {
                 return assemblyPath;
