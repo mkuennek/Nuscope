@@ -5,13 +5,13 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
   publish:
     name: Publish NuGet package
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout
@@ -26,9 +26,15 @@ jobs:
             10.0.x
             11.0.100
 
+      - name: Authenticate with NuGet
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: michaelkuenneke
+
       - name: Deploy if package version is new
         run: dotnet pipeline.cs -- --target Deploy
         env:
           DOTNET_NOLOGO: true
           DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
